@@ -1,0 +1,211 @@
+git statusdiff --git a/README.md b/README.md
+index 01cbb89..9bcc29b 100644
+--- a/README.md
++++ b/README.md
+@@ -24,7 +24,7 @@ You can use [VS Code](https://code.visualstudio.com/) to clone your code, edit,
+ 
+ Download and install VS Code. When you open it, choose "Clone Git Repository" to start a new project from your repository. Then enter the repo URL (also under the "Code" button in GitHub). 
+ 
+-<img src="assets/images/vscode-clone.jpg" width="500" />
++<img src="assets/images/README-References/vscode-clone.jpg" width="500" />
+ 
+ 
+ You can then use VS Code for editing and [Git actions](https://code.visualstudio.com/docs/sourcecontrol/overview). Please refer to the [VS Code documentation](https://code.visualstudio.com/docs/) for more information. 
+@@ -33,7 +33,7 @@ You can then use VS Code for editing and [Git actions](https://code.visualstudio
+ 
+ Alternatively, you can use the online [Codespaces](https://github.com/features/codespaces) environments for development. Please read more about this feature through the following [link](https://github.com/features/codespaces). This option is available to you through the "Code" button as shown in the image below. This starts an online space for you to edit, test, and commit your work.
+ 
+-<img src="assets/images/codespace-button.png" width="400" />
++<img src="assets/images/README-References/codespace-button.png" width="400" />
+ 
+ ### Using the Git CLI
+ 
+@@ -153,10 +153,10 @@ Follow these steps to publish your portfolio:
+ 
+ 
+ 1. Go to your repository's Settings
+-<img src="assets/images/settings.png" width="600" />
++<img src="assets/images/README-References/settings.png" width="600" />
+ 
+ 3. Choose the "Pages" tab under "Build and Deployment", verify that "Source" says "Deploy from a branch" and under "Branch" choose `main` and `/ (root)`
+-<img src="assets/images/pages-settings.png" width="600" />
++<img src="assets/images/README-References/pages-settings.png" width="600" />
+ 
+ 4. Don't forget to save this setting at the bottom of the page.
+ 
+diff --git a/_layouts/project.html b/_layouts/project.html
+index 7840914..9c20101 100644
+--- a/_layouts/project.html
++++ b/_layouts/project.html
+@@ -4,7 +4,10 @@ layout: default
+ 
+ <h1>{{ page.title }}</h1>
+ 
+-<p><img src="{{ page.image | relative_url }}" alt="{{ page.imagealt }}" class="project-image" /></p>
++{% assign cover = page.image | default: '' | strip %}
++{% if cover != '' %}
++  <p><img src="{{ cover | relative_url }}" alt="{{ page.imagealt }}" class="project-image" /></p>
++{% endif %}
+ 
+ {{ content }}
+ 
+diff --git a/_pages/projects.md b/_pages/projects.md
+index bb7a43e..fd951e9 100644
+--- a/_pages/projects.md
++++ b/_pages/projects.md
+@@ -9,7 +9,10 @@ permalink: /projects/
+     {% for project in site.projects %}
+       <div class="gallery-item">
+         <a href="{{ project.url | relative_url }}">
+-          <img src="{{ project.image | relative_url }}" alt="{{ project.title }}" />
++          {% assign cover = project.image | default: '' | strip %}
++          {% if cover != '' %}
++            <img src="{{ cover | relative_url }}" alt="{{ project.title }}" />
++          {% endif %}
+           <p>{{ project.title}}</p>
+         </a>
+       </div>
+diff --git a/_projects/2026-ODP b/_projects/2026-ODP
+index b690759..138612b 100644
+--- a/_projects/2026-ODP
++++ b/_projects/2026-ODP
+@@ -25,46 +25,46 @@ Go to:<br>
+ 
+ <p><h3 id="section1">Client Outline & Pitch</h3>
+ 
+-<a href="{{ "/assets/O3_Lighthousepitch.pdf" | relative_url }}" target="_blank">
+-  <img src="{{ "/assets/O3_LighthousepitchPreview.png" | relative_url }}" width="100%">
++<a href="{{ "/assets/MAE2250-ODP/O3_Lighthousepitch.pdf" | relative_url }}" target="_blank">
++  <img src="{{ "/assets/MAE2250-ODP/O3_LighthousepitchPreview.png" | relative_url }}" width="100%">
+ </a>
+ 
+ 
+ <p><h3 id="section2">Functional Prototype</h3>
+-<a href="{{ "/assets/ODP5_FunctionalPrototype.pdf" | relative_url }}" target="_blank">
+-  <img src="{{ "/assets/ODP5_FunctionalPrototypeP1.png" | relative_url }}" width="100%">
++<a href="{{ "/assets/MAE2250-ODP/ODP5_FunctionalPrototype.pdf" | relative_url }}" target="_blank">
++  <img src="{{ "/assets/MAE2250-ODP/ODP5_FunctionalPrototypeP1.png" | relative_url }}" width="100%">
+ </a>
+-<a href="{{ "/assets/ODP5_FunctionalPrototype.pdf" | relative_url }}" target="_blank">
+-  <img src="{{ "/assets/ODP5_FunctionalPrototypeP2.png" | relative_url }}" width="100%">
++<a href="{{ "/assets/MAE2250-ODP/ODP5_FunctionalPrototype.pdf" | relative_url }}" target="_blank">
++  <img src="{{ "/assets/MAE2250-ODP/ODP5_FunctionalPrototypeP2.png" | relative_url }}" width="100%">
+ </a>
+-<a href="{{ "/assets/ODP5_FunctionalPrototype.pdf" | relative_url }}" target="_blank">
+-  <img src="{{ "/assets/ODP5_FunctionalPrototypeP3.png" | relative_url }}" width="100%">
++<a href="{{ "/assets/MAE2250-ODP/ODP5_FunctionalPrototype.pdf" | relative_url }}" target="_blank">
++  <img src="{{ "/assets/MAE2250-ODP/ODP5_FunctionalPrototypeP3.png" | relative_url }}" width="100%">
+ </a>
+-<a href="{{ "/assets/ODP5_FunctionalPrototype.pdf" | relative_url }}" target="_blank">
+-  <img src="{{ "/assets/ODP5_FunctionalPrototypeP4.png" | relative_url }}" width="100%">
++<a href="{{ "/assets/MAE2250-ODP/ODP5_FunctionalPrototype.pdf" | relative_url }}" target="_blank">
++  <img src="{{ "/assets/MAE2250-ODP/ODP5_FunctionalPrototypeP4.png" | relative_url }}" width="100%">
+ </a>
+-<a href="{{ "/assets/ODP5_FunctionalPrototype.pdf" | relative_url }}" target="_blank">
+-  <img src="{{ "/assets/ODP5_FunctionalPrototypeP5.png" | relative_url }}" width="100%">
++<a href="{{ "/assets/MAE2250-ODP/ODP5_FunctionalPrototype.pdf" | relative_url }}" target="_blank">
++  <img src="{{ "/assets/MAE2250-ODP/ODP5_FunctionalPrototypeP5.png" | relative_url }}" width="100%">
+ </a>
+-<a href="{{ "/assets/ODP5_FunctionalPrototype.pdf" | relative_url }}" target="_blank">
+-  <img src="{{ "/assets/ODP5_FunctionalPrototypeP6.png" | relative_url }}" width="100%">
++<a href="{{ "/assets/MAE2250-ODP/ODP5_FunctionalPrototype.pdf" | relative_url }}" target="_blank">
++  <img src="{{ "/assets/MAE2250-ODP/ODP5_FunctionalPrototypeP6.png" | relative_url }}" width="100%">
+ </a>
+-<a href="{{ "/assets/ODP5_FunctionalPrototype.pdf" | relative_url }}" target="_blank">
+-  <img src="{{ "/assets/ODP5_FunctionalPrototypeP7.png" | relative_url }}" width="100%">
++<a href="{{ "/assets/MAE2250-ODP/ODP5_FunctionalPrototype.pdf" | relative_url }}" target="_blank">
++  <img src="{{ "/assets/MAE2250-ODP/ODP5_FunctionalPrototypeP7.png" | relative_url }}" width="100%">
+ </a>
+-<a href="{{ "/assets/ODP5_FunctionalPrototype.pdf" | relative_url }}" target="_blank">
+-  <img src="{{ "/assets/ODP5_FunctionalPrototypeP8.png" | relative_url }}" width="100%">
++<a href="{{ "/assets/MAE2250-ODP/ODP5_FunctionalPrototype.pdf" | relative_url }}" target="_blank">
++  <img src="{{ "/assets/MAE2250-ODP/ODP5_FunctionalPrototypeP8.png" | relative_url }}" width="100%">
+ </a>
+ 
+ 
+ <p><h3 id="section3">Client Report</h3>
+ 
+-<a href="{{ "/assets/ODP6_ClientReport.pdf" | relative_url }}" target="_blank">
+-  <img src="{{ "/assets/ODP6_ClientReportP1.png" | relative_url }}" width="100%">
++<a href="{{ "/assets/MAE2250-ODP/ODP6_ClientReport.pdf" | relative_url }}" target="_blank">
++  <img src="{{ "/assets/MAE2250-ODP/ODP6_ClientReportP1.png" | relative_url }}" width="100%">
+ </a>
+-<a href="{{ "/assets/ODP6_ClientReport.pdf" | relative_url }}" target="_blank">
+-  <img src="{{ "/assets/ODP6_ClientReportP2.png" | relative_url }}" width="100%">
++<a href="{{ "/assets/MAE2250-ODP/ODP6_ClientReport.pdf" | relative_url }}" target="_blank">
++  <img src="{{ "/assets/MAE2250-ODP/ODP6_ClientReportP2.png" | relative_url }}" width="100%">
+ </a>
+-<a href="{{ "/assets/ODP6_ClientReport.pdf" | relative_url }}" target="_blank">
+-  <img src="{{ "/assets/ODP6_ClientReportP3.png" | relative_url }}" width="100%">
++<a href="{{ "/assets/MAE2250-ODP/ODP6_ClientReport.pdf" | relative_url }}" target="_blank">
++  <img src="{{ "/assets/MAE2250-ODP/ODP6_ClientReportP3.png" | relative_url }}" width="100%">
+ </a>
+diff --git a/_projects/Mae3270.md b/_projects/Mae3270.md
+index d09d992..7a76bab 100644
+--- a/_projects/Mae3270.md
++++ b/_projects/Mae3270.md
+@@ -2,7 +2,7 @@
+ layout: default
+ title: MAE3270 - Pocket Wrench
+ permalink: /projects/MAE3270
+-image: assets/images/baseline wrench ansys.png
++image: assets/images/MAE3270/baseline%20wrench%20ansys.png
+ ---
+ 
+ <h1 style="font-size: 24px;">Pocket Wrench Design</h1>
+@@ -13,7 +13,7 @@ I modeled the baseline wrench in ANSYS by clamping the square drive and applying
+ 
+ ### Hand Calculations and ANSYS Results
+ 
+-![MATLAB calculations for baseline wrench]({{ '/assets/images/baselinematlab.png' | relative_url }})
++![MATLAB calculations for baseline wrench]({{ '/assets/images/MAE3270/baselinematlab.png' | relative_url }})
+ *Figure 1. MATLAB calculations for baseline wrench.*
+ 
+ | Result | Hand calculation | ANSYS |
+@@ -21,7 +21,7 @@ I modeled the baseline wrench in ANSYS by clamping the square drive and applying
+ | Load-point deflection | 0.421 in | 0.461 in |
+ | Maximum normal stress | 35.56 ksi | 79.46 ksi |
+ 
+-![ANSYS deformation plot of the baseline wrench]({{ '/assets/images/baseline%20wrench%20ansys.png' | relative_url }})
++![ANSYS deformation plot of the baseline wrench]({{ '/assets/images/MAE3270/baseline%20wrench%20ansys.png' | relative_url }})
+ 
+ *Figure 2. The baseline wrench deflected 0.461 in at the loaded end under a 37.5 lbf force.*
+ 
+@@ -35,8 +35,8 @@ The maximum normal stress in ANSYS was 79.46 ksi, about 2.2 times the hand-calcu
+ 
+ I increased the distance from the drive to the load point from 16 in to 23 in so the handle would deflect more at the same torque. I used a wider head with a rounded transition into the handle. The handle is 0.400 in wide and 0.500 in thick, and the square drive is 3/8 in.
+ 
+-![CAD model of my redesigned wrench]({{ '/assets/images/redesign-cad.png' | relative_url }})
+-![Dimensioned drawing of my redesigned wrench]({{ '/assets/images/redesigndrawing.png' | relative_url }})
++![CAD model of my redesigned wrench]({{ '/assets/images/MAE3270/redesigned-cad.png' | relative_url }})
++![Dimensioned drawing of my redesigned wrench]({{ '/assets/images/MAE3270/redesigndrawing.png' | relative_url }})
+ 
+ *Figure 3. CAD model and dimensioned drawing of redesigned wrench*
+ 
+@@ -58,11 +58,11 @@ I calculated the bending stress and deflection using the changing width through
+ 
+ I fixed the upper 0.400 in of the square drive and applied a sideways force of 26.09 lbf to the load face. The center of that face is 23 in from the drive axis, so the applied torque was approximately 600 in·lbf.
+ 
+-![ANSYS model of the clamp and applied force]({{ '/assets/images/redesignsetup.png' | relative_url }})
++![ANSYS model of the clamp and applied force]({{ '/assets/images/MAE3270/redesignsetup.png' | relative_url }})
+ 
+ *Figure 4. Clamp and force locations used in ANSYS.*
+ 
+-![ANSYS normal stress contour for the redesigned wrench]({{ '/assets/images/redesignstress.png' | relative_url }})
++![ANSYS normal stress contour for the redesigned wrench]({{ '/assets/images/MAE3270/redesignstress.png' | relative_url }})
+ 
+ *Figure 5. Normal stress along the length of the redesigned wrench.*
+ 
+diff --git a/index.md b/index.md
+index 2e633f2..86ef360 100644
+--- a/index.md
++++ b/index.md
+@@ -6,7 +6,7 @@ title: Olivia Tigner
+ ## About Me
+ 
+ 
+-![Profile Picture]({{ "assets/images/Olivia Tigner Headshot.png" | relative_url }}){: class="profile-image"}
++![Profile Picture]({{ "assets/images/Olivia%20Tigner%20Headshot.JPG" | relative_url }}){: class="profile-image"}
+ 
+  
+ My name is Olivia Tigner, and I am a junior in Mechanical Engineering at Cornell. I am team lead of Cornell's Steel Bridge project team for the 2026-2027 school year. Outside of my schoolwork, I compete in Taekwondo, and I love many forms of art including drawing, painting, ceramics, and sewing. 
