@@ -3,7 +3,7 @@ layout: project
 title: "Hair Dryer Fluid-Mechanical Dissection"
 description: "Mechanical teardown and fluid-mechanical explanation of a hair dryer"
 permalink: /projects/2026-fluid-mechanics/
-image:  assets/images/MAE3270/Dissectionphoto.png
+image: /assets/images/Dissectionphoto.JPG
 ---
 
 MAE 3230 · Fall 2026
@@ -11,6 +11,7 @@ MAE 3230 · Fall 2026
 ## Introduction
 
 As a part of my fluid mechanics course, I am working with a group of my peers to explore the inner workings of a hair dryer. We made two videos, one explaining the details of our mechanical dissection, and the other explaining how our device works using fluid mechanics!
+
 
 ## Video 1 · Mechanical Teardown
 
