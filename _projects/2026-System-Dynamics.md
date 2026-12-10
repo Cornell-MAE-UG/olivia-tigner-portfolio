@@ -1,12 +1,12 @@
 ---
 layout: default
-title: "System Dynamics: Modeling Broken and Healthy Hearts"
-description: "System dynamics modeling of broken and healthy hearts"
+title: "System Dynamics: Modeling the Heart"
+description: "System dynamics modeling the heart"
 permalink: /projects/2026-System-Dynamics/
 image: "/assets/images/systemsphoto.png"
 ---
 
-# System Dynamics: Modeling Broken and Healthy Hearts
+# System Dynamics: Modeling the Heart
 
 ## Project Contents
 
